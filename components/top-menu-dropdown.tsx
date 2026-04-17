@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Children, type ReactNode, useEffect, useRef, useState } from "react";
 
 export type TopMenuItem = {
   href: string;
@@ -17,11 +17,20 @@ function isMenuItemActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function TopMenuDropdown({ items }: { items: TopMenuItem[] }) {
+export function TopMenuDropdown({
+  items,
+  children,
+}: {
+  items: TopMenuItem[];
+  children?: ReactNode;
+}) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const actionItems = Children.toArray(children).filter(Boolean);
   const hasItems = items.length > 0;
+  const hasActionItems = actionItems.length > 0;
+  const hasContent = hasItems || hasActionItems;
 
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
@@ -54,23 +63,23 @@ export function TopMenuDropdown({ items }: { items: TopMenuItem[] }) {
       <button
         type="button"
         onClick={() => {
-          if (!hasItems) {
+          if (!hasContent) {
             return;
           }
 
           setIsOpen((current) => !current);
         }}
         className="toolbar-control"
-        aria-expanded={hasItems ? isOpen : false}
+        aria-expanded={hasContent ? isOpen : false}
         aria-haspopup="menu"
-        disabled={!hasItems}
+        disabled={!hasContent}
       >
         <span className="toolbar-control__indicator" />
         <span>Menu</span>
         <span className="toolbar-control__caret">{isOpen ? "^" : "v"}</span>
       </button>
 
-      {isOpen && hasItems ? (
+      {isOpen && hasContent ? (
         <div className="toolbar-menu__panel" role="menu">
           {items.map((item) => {
             const isActive = isMenuItemActive(pathname, item.href);
@@ -88,6 +97,9 @@ export function TopMenuDropdown({ items }: { items: TopMenuItem[] }) {
               </Link>
             );
           })}
+
+          {hasItems && hasActionItems ? <div className="toolbar-menu__divider" /> : null}
+          {hasActionItems ? actionItems : null}
         </div>
       ) : null}
     </div>

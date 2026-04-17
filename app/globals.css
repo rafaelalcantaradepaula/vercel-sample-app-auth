@@ -263,17 +263,8 @@ textarea {
   gap: 0.12rem;
 }
 
-.toolbar-session__label,
 .toolbar-session__value {
   margin: 0;
-}
-
-.toolbar-session__label {
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--text-subtle);
 }
 
 .toolbar-session__value {
@@ -326,22 +317,29 @@ textarea {
   backdrop-filter: blur(10px);
 }
 
-.toolbar-menu__link {
+.toolbar-menu__link,
+.toolbar-menu__action {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.75rem;
+  width: 100%;
+  border: 0;
   border-radius: 1rem;
+  background: transparent;
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--toolbar-text);
+  text-align: left;
+  cursor: pointer;
   transition:
     background 180ms ease,
     color 180ms ease;
 }
 
-.toolbar-menu__link:hover {
+.toolbar-menu__link:hover,
+.toolbar-menu__action:hover {
   background: var(--toolbar-hover-bg);
 }
 
@@ -350,7 +348,13 @@ textarea {
   color: var(--button-text);
 }
 
+.toolbar-menu__divider {
+  margin: 0.35rem 0;
+  border-top: 1px solid var(--toolbar-border);
+}
+
 .toolbar-menu__state {
+  margin-left: auto;
   color: var(--toolbar-indicator);
 }
 

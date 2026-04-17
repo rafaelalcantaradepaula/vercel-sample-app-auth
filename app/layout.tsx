@@ -49,28 +49,28 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         <div className="app-topbar">
           <div className="app-topbar__inner">
             <div className="app-topbar__item">
-              <TopMenuDropdown items={menuItems} />
+              <TopMenuDropdown items={menuItems}>
+                <ThemeToggle variant="menu" />
+                {authSession ? (
+                  <Link href="/logout" prefetch={false} className="toolbar-menu__action" role="menuitem">
+                    Sair
+                  </Link>
+                ) : null}
+              </TopMenuDropdown>
             </div>
             <div className="app-topbar__item app-topbar__item--cluster">
               {authSession ? (
-                <>
-                  <div className="toolbar-session">
-                    <div className="toolbar-session__details">
-                      <p className="toolbar-session__label">Sessao</p>
-                      <p className="toolbar-session__value">{authSession.name}</p>
-                    </div>
-                    <span className="toolbar-session__meta">{authSession.roleName}</span>
+                <div className="toolbar-session">
+                  <div className="toolbar-session__details">
+                    <p className="toolbar-session__value">{authSession.name}</p>
                   </div>
-                  <Link href="/logout" prefetch={false} className="toolbar-control">
-                    Sair
-                  </Link>
-                </>
+                  <span className="toolbar-session__meta">{authSession.roleName}</span>
+                </div>
               ) : (
                 <Link href="/login" prefetch={false} className="toolbar-control">
                   Entrar
                 </Link>
               )}
-              <ThemeToggle />
             </div>
           </div>
         </div>
